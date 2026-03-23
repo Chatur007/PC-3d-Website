@@ -1,66 +1,41 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import Navbar from "@/components/ui/Navbar";
+import HeroSection from "@/components/ui/HeroSection";
+import ComponentSection from "@/components/ui/ComponentSection";
+import { CustomBuildsSection, WhyChooseUsSection, CTASection } from "@/components/ui/AdditionalSections";
+import Footer from "@/components/ui/Footer";
+import dynamic from "next/dynamic";
+
+const Scene = dynamic(() => import("@/components/canvas/Scene"), { ssr: false });
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <Navbar />
+      
+      {/* 3D Canvas Fixed Background */}
+      <Scene />
+
+      {/* Foreground Content */}
+      <div style={{ position: "relative", zIndex: 10 }}>
+        <HeroSection />
+
+        <div id="components">
+          <ComponentSection id="gpu" title="GPU" description="The graphics card is the heart of gaming performance, responsible for rendering stunning visuals and delivering smooth frame rates." align="left" buttonLink="/components/gpu" />
+          <ComponentSection id="cpu" title="CPU" description="The central processing unit provides the computational power necessary to handle game logic and complex physics." align="right" buttonLink="/components/cpu" />
+          <ComponentSection id="motherboard" title="Motherboard" description="The backbone of your PC, connecting all components and ensuring stable, fast communication." align="left" buttonLink="/components/motherboard" />
+          <ComponentSection id="ram" title="RAM" description="High-speed memory to quickly load game assets and multitask seamlessly without stuttering." align="right" buttonLink="/components/ram" />
+          <ComponentSection id="storage" title="Storage" description="Lightning-fast NVMe SSDs to reduce load times to mere seconds and keep you in the action." align="left" buttonLink="/components/storage" />
+          <ComponentSection id="psu" title="Power Supply" description="Reliable and efficient power delivery to handle even the most demanding high-end hardware." align="right" buttonLink="/components/psu" />
+          <ComponentSection id="cooling" title="Cooling System" description="Advanced liquid or air cooling to maintain optimal temperatures during intense gaming sessions." align="left" buttonLink="/components/cooling" />
+          <ComponentSection id="case" title="PC Case" description="Premium chassis showing off your components with superb airflow and stunning RGB lighting." align="right" buttonLink="/components/case" />
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <CustomBuildsSection />
+        <WhyChooseUsSection />
+        <CTASection />
+        <Footer />
+      </div>
+    </main>
   );
 }
